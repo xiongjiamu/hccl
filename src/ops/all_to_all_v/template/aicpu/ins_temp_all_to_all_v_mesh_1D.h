@@ -63,10 +63,14 @@ private:
         const std::map<u32, std::vector<ChannelInfo>> &channels, const std::vector<ThreadHandle> &threads);
     HcclResult RunSendRecvByChannel(const TemplateDataParams &tempAlgParams,
         const std::vector<ChannelInfo> &curChannels, const u32 remoteRank,
-        const std::vector<ThreadHandle> &threads, u32 &queIdx) const;
+        const std::vector<ThreadHandle> &threads) const;
     HcclResult RunSendRecv(const TemplateDataParams &tempAlgParams,
         const SendRecvInfo &sendRecvInfo, const DataInfo &sendInfo, const DataInfo &recvInfo,
         const ThreadHandle& thread, const u32 channelId) const;
+    HcclResult PreSyncInterThreadsPerRank(const ThreadHandle &mainThreadCurRank,
+        const std::vector<ThreadHandle> &subThreadsCurRank) const;
+    HcclResult PostSyncInterThreadsPerRank(const ThreadHandle &mainThreadCurRank,
+        const std::vector<ThreadHandle> &subThreadsCurRank) const;
 
     u64 dataTypeSize_{0};
     bool isDmaRead_{false};
